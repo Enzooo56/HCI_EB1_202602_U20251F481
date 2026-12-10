@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BET PLAY — Plataforma de Apuestas Deportivas Inclusiva</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- =================================================================
+       1. BARRA GLOBAL DE ACCESIBILIDAD (SIEMPRE FIJA EN LA PARTE ALTA)
+  ================================================================== -->
+  <div class="a11y-bar" role="region" aria-label="Herramientas de accesibilidad">
+    <div class="a11y-bar-inner">
+      <span class="a11y-label">Accesibilidad:</span>
+      <div class="a11y-controls">
+        <button type="button" id="btn-high-contrast" class="a11y-btn" aria-pressed="false" title="Alternar modo de alto contraste">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"></path>
+          </svg>
+          <span>Alto Contraste</span>
+        </button>
+        <div class="font-scale-group" role="group" aria-label="Tamaño de texto">
+          <button type="button" id="btn-font-dec" class="a11y-btn" aria-label="Disminuir tamaño de texto">A-</button>
+          <span id="font-scale-display" class="font-scale-badge" aria-live="polite">100%</span>
+          <button type="button" id="btn-font-inc" class="a11y-btn" aria-label="Aumentar tamaño de texto">A+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       2. CABECERA ADAPTATIVA (WEB >= 768px y MÓVIL < 768px)
+  ================================================================== -->
+  <header class="site-header" role="banner">
+    <!-- Cabecera Web (Escritorio >= 768px) -->
+    <div class="header-desktop">
+      <div class="brand-wrap">
+        <svg class="brand-logo" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#10B981"></rect>
+          <circle cx="20" cy="20" r="11" stroke="#0B1F3A" stroke-width="3"></circle>
+          <polygon points="17,14 27,20 17,26" fill="#0B1F3A"></polygon>
+        </svg>
+        <span class="brand-name">BET PLAY</span>
+      </div>
+
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <button type="button" class="nav-btn active" data-screen="screen-1" aria-current="page">
+          <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 10.5L12 3l9 7.5"></path>
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+          </svg>
+          <span>Inicio (Nuevos)</span>
+        </button>
+        <button type="button" class="nav-btn" data-screen="screen-2">
+          <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="6" y1="20" x2="6" y2="12"></line>
+            <line x1="12" y1="20" x2="12" y2="6"></line>
+            <line x1="18" y1="20" x2="18" y2="9"></line>
+            <line x1="3" y1="20" x2="21" y2="20"></line>
+          </svg>
+          <span>Estadísticas (Expertos)</span>
+        </button>
+        <button type="button" class="nav-btn" data-screen="screen-3">
+          <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path>
+          </svg>
+          <span>Perfil y Seguridad (Tercera Edad)</span>
+        </button>
+      </nav>
+
+      <div class="desktop-actions">
+        <div class="balance-pill" aria-live="polite">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+            <circle cx="12" cy="12" r="2.5"></circle>
+          </svg>
+          <span>Saldo: <strong class="js-balance-value">$1500</strong></span>
+        </div>
+        <button type="button" class="btn btn-accent js-open-deposit">Depositar</button>
+        <button type="button" id="btn-quick-profile" class="profile-circle-btn" aria-label="Ver resumen rápido de perfil y límites" title="Resumen rápido de cuenta y límites">
+          <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M5 20a7 7 0 0 1 14 0"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Cabecera Móvil (< 768px) -->
+    <div class="header-mobile">
+      <div class="mobile-balance" aria-live="polite">
+        <svg class="icon-md text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+          <path d="M16 12h4"></path>
+          <circle cx="10" cy="12" r="2.5"></circle>
+        </svg>
+        <span>Saldo: <strong class="js-balance-value">$1500</strong></span>
+      </div>
+      <div class="mobile-brand-actions">
+        <span class="mobile-brand-text">BET PLAY</span>
+        <button type="button" class="btn btn-accent btn-compact js-open-deposit">+ Depositar</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =================================================================
+       CONTENIDO PRINCIPAL (3 PANTALLAS NAVEGABLES)
+  ================================================================== -->
+  <main class="main-container" id="main-content">
+
+    <!-- ===============================================================
+         PANTALLA 1 — SEGMENTO 1: PERSONAS NUEVAS (POCA EXPERIENCIA)
+    ================================================================ -->
+    <section id="screen-1" class="screen active" aria-labelledby="s1-title">
+      <div class="screen-intro-bar">
+        <div>
+          <h1 id="s1-title" class="screen-title">Bienvenido a BET PLAY</h1>
+          <p class="screen-subtitle">Elige un deporte, selecciona tu equipo favorito y apuesta en palabras sencillas.</p>
+        </div>
+        <button type="button" class="btn btn-outline-navy js-open-ai-s1">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>Editar criterios / Desactivar IA</span>
+        </button>
+      </div>
+
+      <!-- Bloque 1: Deportes -->
+      <section class="card-section" aria-labelledby="s1-sports-heading">
+        <div class="section-header-row">
+          <h2 id="s1-sports-heading" class="section-heading">1. Deportes</h2>
+          <span class="helper-chip" id="s1-selected-sport-label">Fútbol</span>
+        </div>
+        <div id="sports-container" class="sports-grid" role="tablist" aria-label="Seleccionar deporte"></div>
+      </section>
+
+      <!-- Bloque 2: Equipos -->
+      <section class="card-section" aria-labelledby="s1-teams-heading">
+        <div class="section-header-row">
+          <h2 id="s1-teams-heading" class="section-heading">2. Equipos</h2>
+          <span class="helper-chip" id="s1-selected-team-label">Todos los equipos</span>
+        </div>
+        <div id="teams-container" class="teams-strip" role="group" aria-label="Filtrar por equipo"></div>
+      </section>
+
+      <!-- Bloque 3: Apuestas Más Populares -->
+      <section class="card-section" aria-labelledby="s1-bets-heading">
+        <div class="section-header-row">
+          <h2 id="s1-bets-heading" class="section-heading">3. Apuestas Más Populares</h2>
+          <span class="helper-chip" id="s1-bets-count">0 opciones</span>
+        </div>
+        <div id="popular-bets-container" class="popular-bets-grid"></div>
+      </section>
+    </section>
+
+    <!-- ===============================================================
+         PANTALLA 2 — SEGMENTO 2: PERSONAS CON EXPERIENCIA EN APUESTAS
+    ================================================================ -->
+    <section id="screen-2" class="screen" aria-labelledby="s2-title" hidden>
+      <div class="screen-intro-bar">
+        <div>
+          <h1 id="s2-title" class="screen-title">Panel Analítico y Estadísticas</h1>
+          <p class="screen-subtitle">Métricas avanzadas, valor esperado (EV), detector de Value Bets e historial en vivo.</p>
+        </div>
+        <div class="s2-quick-filters" role="group" aria-label="Filtros rápidos de historial">
+          <button type="button" class="chip-filter active" data-history-filter="Todas">Todas</button>
+          <button type="button" class="chip-filter" data-history-filter="Ganada">Ganadas</button>
+          <button type="button" class="chip-filter" data-history-filter="Pendiente">Pendientes</button>
+          <button type="button" class="chip-filter" data-history-filter="Perdida">Perdidas</button>
+        </div>
+      </div>
+
+      <!-- Franja superior: 4 KPIs -->
+      <div class="kpi-grid" aria-label="Indicadores clave de rendimiento">
+        <article class="kpi-card">
+          <span class="kpi-label">Total Apostado</span>
+          <strong class="kpi-value" id="kpi-total-staked">$0</strong>
+          <span class="kpi-meta" id="kpi-bets-count">0 apuestas</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">% de Acierto</span>
+          <strong class="kpi-value text-accent" id="kpi-win-rate">0%</strong>
+          <span class="kpi-meta" id="kpi-resolved-count">Sobre resueltas</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">ROI Estimado</span>
+          <strong class="kpi-value" id="kpi-roi">0%</strong>
+          <span class="kpi-meta">Retorno s/ inversión</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Balance Neto</span>
+          <strong class="kpi-value" id="kpi-net-profit">$0</strong>
+          <span class="kpi-meta">Ganancia / Pérdida</span>
+        </article>
+      </div>
+
+      <!-- Layout Responsivo con Reordenamiento Exacto Web vs Móvil -->
+      <div class="expert-layout">
+        <!-- Área 1: Estadísticas de Partidos Recientes -->
+        <section class="card-section area-matches" aria-labelledby="s2-matches-heading">
+          <div class="section-header-row">
+            <h2 id="s2-matches-heading" class="section-heading">Estadísticas de Partidos Recientes</h2>
+            <span class="helper-chip">Haz clic para inspeccionar</span>
+          </div>
+          <div id="expert-matches-list" class="matches-list"></div>
+        </section>
+
+        <!-- Área 2: Resúmenes de Estadísticas + Motor IA Value Bets -->
+        <section class="area-summary" aria-labelledby="s2-summary-heading">
+          <div class="card-section">
+            <div class="section-header-row">
+              <h2 id="s2-summary-heading" class="section-heading">Resúmenes de Estadísticas</h2>
+              <span class="badge-navy" id="selected-match-league">Liga</span>
+            </div>
+            <div id="match-summary-detail"></div>
+
+            <!-- Apuesta técnica rápida desde el partido seleccionado -->
+            <div class="quick-tech-bet-box">
+              <div class="section-header-row">
+                <h3 class="subsection-heading">Apuesta Técnica Rápida</h3>
+                <div class="quick-stake-wrap">
+                  <label for="s2-quick-stake">Monto (\$):</label>
+                  <input type="number" id="s2-quick-stake" class="input-compact" value="50" min="5" max="1000" step="5">
+                </div>
+              </div>
+              <div id="quick-tech-options" class="tech-options-grid"></div>
+            </div>
+          </div>
+
+          <!-- Módulo IA Analítica — Detector de Value Bets -->
+          <div class="card-section ai-expert-card" aria-labelledby="s2-ai-heading">
+            <div class="section-header-row">
+              <div class="ai-title-wrap">
+                <svg class="icon-md text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M12 2a4 4 0 0 1 4 4v1h1a3 3 0 0 1 3 3v3a3 3 0 0 1-3 3h-1v2a4 4 0 0 1-8 0v-2H7a3 3 0 0 1-3-3v-3a3 3 0 0 1 3-3h1V6a4 4 0 0 1 4-4z"></path>
+                  <circle cx="9.5" cy="11.5" r="1" fill="currentColor"></circle>
+                  <circle cx="14.5" cy="11.5" r="1" fill="currentColor"></circle>
+                </svg>
+                <h3 id="s2-ai-heading" class="subsection-heading">IA Analítica — Detector de Value Bets</h3>
+              </div>
+              <button type="button" class="btn btn-sm btn-outline-light js-open-ai-s2">Editar criterios / Desactivar IA</button>
+            </div>
+            <div id="s2-ai-content" class="ai-expert-body"></div>
+          </div>
+        </section>
+
+        <!-- Área 3: Historial de Apuestas -->
+        <section class="card-section area-history" aria-labelledby="s2-history-heading">
+          <div class="history-toolbar">
+            <h2 id="s2-history-heading" class="section-heading">Historial de Apuestas</h2>
+            <div class="history-controls">
+              <div class="search-box">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="search" id="history-search" placeholder="Buscar por equipo o partido..." aria-label="Buscar apuestas por equipo">
+              </div>
+              <select id="history-status-select" class="select-compact" aria-label="Filtrar historial por estado">
+                <option value="Todas">Estado: Todas</option>
+                <option value="Ganada">Ganadas</option>
+                <option value="Pendiente">Pendientes</option>
+                <option value="Perdida">Perdidas</option>
+              </select>
+            </div>
+          </div>
+          <div id="history-container"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         PANTALLA 3 — SEGMENTO 3: TERCERA EDAD (SEGURIDAD Y LEGIBILIDAD)
+    ================================================================ -->
+    <section id="screen-3" class="screen screen-senior" aria-labelledby="s3-title" hidden>
+      <!-- Banner superior: Guía de Voz IA Paso a Paso -->
+      <div class="voice-guide-banner" role="region" aria-label="Guía de Voz IA Paso a Paso">
+        <div class="voice-banner-top">
+          <div class="voice-title-group">
+            <div id="voice-speaker-anim" class="speaker-indicator" aria-hidden="true">
+              <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path class="wave-1" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path class="wave-2" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+            </div>
+            <div>
+              <h1 id="s3-title" class="senior-main-title">Guía de Voz IA Paso a Paso</h1>
+              <span id="voice-status-badge" class="voice-status-pill">Voz Activa</span>
+            </div>
+          </div>
+          <button type="button" id="btn-banner-mute" class="btn btn-senior-mute js-toggle-mute">
+            <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+            <span class="js-mute-label">Silenciar Voz</span>
+          </button>
+        </div>
+        <div id="voice-subtitle-box" class="voice-subtitle-box" aria-live="polite">
+          Hola. Estás en tu pantalla de Perfil y Seguridad. Aquí puedes actualizar tus datos, depositar con tranquilidad y poner límites para cuidar tu dinero.
+        </div>
+      </div>
+
+      <!-- Cuerpo Principal: 2 columnas 50%/50% en Web, Bloques 1 y 2 apilados en Móvil -->
+      <div class="senior-grid">
+        <!-- Bloque 1 / Columna Izquierda: Mi Cuenta + Advertencias -->
+        <section class="senior-card" aria-labelledby="s3-account-heading" data-voice-section="account">
+          <div class="senior-card-header">
+            <h2 id="s3-account-heading" class="senior-heading">1. Mi cuenta</h2>
+            <button type="button" class="senior-help-btn" data-voice-help="En la sección Mi cuenta puedes cambiar tu nombre, correo, teléfono y el teléfono de un familiar de confianza. Cuando termines, presiona el botón verde Guardar mis datos." aria-label="Escuchar ayuda sobre Mi cuenta">?</button>
+          </div>
+
+          <form id="senior-account-form" class="senior-form" novalidate>
+            <div class="senior-field">
+              <label for="acc-name">Nombre completo</label>
+              <input type="text" id="acc-name" required autocomplete="name">
+            </div>
+            <div class="senior-field">
+              <label for="acc-email">Correo electrónico</label>
+              <input type="email" id="acc-email" required autocomplete="email">
+            </div>
+            <div class="senior-field">
+              <label for="acc-phone">Teléfono personal</label>
+              <input type="tel" id="acc-phone" required autocomplete="tel">
+            </div>
+            <div class="senior-field">
+              <label for="acc-family">Contacto Familiar de Confianza</label>
+              <input type="text" id="acc-family" required placeholder="Nombre y teléfono de familiar">
+            </div>
+            <div id="acc-form-feedback" class="senior-feedback" role="alert" aria-live="assertive"></div>
+            <button type="submit" class="btn btn-accent btn-senior-lg btn-full">Guardar mis datos</button>
+          </form>
+
+          <hr class="senior-divider">
+
+          <div class="senior-card-header">
+            <h3 class="senior-subheading">Advertencias antes de confirmar apuestas</h3>
+            <button type="button" class="senior-help-btn" data-voice-help="Estas opciones activan avisos grandes y fáciles de leer antes de que gastes dinero, para evitar clics por accidente." aria-label="Escuchar ayuda sobre advertencias">?</button>
+          </div>
+
+          <div class="senior-toggle-list">
+            <label class="senior-switch-row" for="toggle-double-confirm">
+              <div>
+                <strong>Doble confirmación obligatoria</strong>
+                <p>Te pide marcar una casilla de seguridad antes de aceptar cualquier apuesta.</p>
+              </div>
+              <input type="checkbox" id="toggle-double-confirm" class="senior-switch" checked>
+            </label>
+
+            <label class="senior-switch-row" for="toggle-high-warning">
+              <div>
+                <strong>Aviso por monto elevado</strong>
+                <p>Muestra una alerta amarilla si apuestas más de la mitad de tu límite máximo.</p>
+              </div>
+              <input type="checkbox" id="toggle-high-warning" class="senior-switch" checked>
+            </label>
+          </div>
+        </section>
+
+        <!-- Bloque 2 / Columna Derecha: Depositar Saldo + Límites de Protección -->
+        <section class="senior-card" aria-labelledby="s3-deposit-heading" data-voice-section="limits">
+          <div class="senior-card-header">
+            <h2 id="s3-deposit-heading" class="senior-heading">2. Depositar Saldo</h2>
+            <button type="button" class="senior-help-btn" data-voice-help="Aquí puedes agregar dinero a tu cuenta eligiendo 20, 50 o 100 dólares, o escribiendo otra cantidad. Nunca podrás pasarte de tu límite diario." aria-label="Escuchar ayuda sobre depositar saldo">?</button>
+          </div>
+
+          <div class="senior-balance-summary">
+            <div>
+              <span>Tu saldo actual:</span>
+              <strong class="js-balance-value senior-balance-num">$1500</strong>
+            </div>
+            <div class="senior-daily-progress">
+              <span>Depositado hoy: <strong id="s3-deposited-today">\$0</strong> de <strong id="s3-daily-limit-inline">\$300</strong></span>
+            </div>
+          </div>
+
+          <div class="senior-preset-grid">
+            <button type="button" class="btn btn-navy btn-senior-lg js-senior-preset" data-amount="20">+\$20</button>
+            <button type="button" class="btn btn-navy btn-senior-lg js-senior-preset" data-amount="50">+\$50</button>
+            <button type="button" class="btn btn-navy btn-senior-lg js-senior-preset" data-amount="100">+\$100</button>
+          </div>
+
+          <div class="senior-deposit-custom">
+            <label for="s3-deposit-input">O escribe el monto a depositar (\$):</label>
+            <div class="senior-deposit-row">
+              <input type="number" id="s3-deposit-input" min="5" step="5" value="20">
+              <button type="button" id="btn-senior-deposit" class="btn btn-accent btn-senior-lg">Depositar ahora</button>
+            </div>
+            <div id="s3-deposit-feedback" class="senior-feedback" role="alert" aria-live="assertive"></div>
+          </div>
+
+          <hr class="senior-divider">
+
+          <div class="senior-card-header">
+            <h3 class="senior-subheading">Límites de Protección</h3>
+            <button type="button" class="senior-help-btn" data-voice-help="Usa los botones menos y más para decidir cuánto es lo máximo que puedes depositar en un día y cuánto puedes apostar cada vez. Estos límites te protegen en toda la página." aria-label="Escuchar ayuda sobre límites de protección">?</button>
+          </div>
+
+          <div class="limit-control-box">
+            <div class="limit-info">
+              <strong>Límite Diario de Depósito</strong>
+              <span>Bloquea depósitos si superas este monto hoy.</span>
+            </div>
+            <div class="stepper-group">
+              <button type="button" class="stepper-btn" id="btn-daily-dec" aria-label="Reducir límite diario de depósito">−</button>
+              <output id="val-daily-limit" class="stepper-value">\$300</output>
+              <button type="button" class="stepper-btn" id="btn-daily-inc" aria-label="Aumentar límite diario de depósito">+</button>
+            </div>
+          </div>
+
+          <div class="limit-control-box">
+            <div class="limit-info">
+              <strong>Límite Máximo por Apuesta</strong>
+              <span>Impide realizar apuestas más altas que este valor.</span>
+            </div>
+            <div class="stepper-group">
+              <button type="button" class="stepper-btn" id="btn-maxbet-dec" aria-label="Reducir límite máximo por apuesta">−</button>
+              <output id="val-maxbet-limit" class="stepper-value">\$100</output>
+              <button type="button" class="stepper-btn" id="btn-maxbet-inc" aria-label="Aumentar límite máximo por apuesta">+</button>
+            </div>
+          </div>
+
+          <button type="button" id="btn-test-safety" class="btn btn-warning btn-senior-lg btn-full">
+            Probar advertencia de seguridad
+          </button>
+        </section>
+      </div>
+
+      <!-- Bloque inferior: Control de Asistente de Voz y Protección IA -->
+      <section class="senior-card senior-ai-control-card" aria-labelledby="s3-ai-control-heading">
+        <div class="senior-ai-control-inner">
+          <div>
+            <h2 id="s3-ai-control-heading" class="senior-heading">Control de Asistente de Voz y Protección IA</h2>
+            <p id="s3-ai-summary-text" class="senior-ai-desc">
+              Asistente activo · Velocidad: Muy lenta · Nivel: Paso a paso · Pausa de reflexión de 5s activada.
+            </p>
+          </div>
+          <button type="button" class="btn btn-navy btn-senior-lg js-open-ai-s3">
+            Editar criterios / Desactivar IA
+          </button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- =================================================================
+       ELEMENTOS FLOTANTES ESPECÍFICOS POR PANTALLA
+  ================================================================== -->
+  <!-- Flotante Pantalla 1: Botón y Ventana Chat Bot IA -->
+  <div id="s1-chatbot-wrapper" class="floating-chat-wrapper">
+    <div id="chatbot-window" class="chatbot-window" role="dialog" aria-label="Chat Bot IA para principiantes" hidden>
+      <div class="chatbot-header">
+        <div class="chatbot-title-group">
+          <svg class="icon-md text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <div>
+            <strong>Chat Bot IA</strong>
+            <span class="chatbot-sub" id="chatbot-mode-label">Modo: Súper básico</span>
+          </div>
+        </div>
+        <div class="chatbot-header-actions">
+          <button type="button" class="btn-icon-light js-open-ai-s1" title="Editar criterios o desactivar IA" aria-label="Editar criterios o desactivar IA">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"></path>
+            </svg>
+          </button>
+          <button type="button" id="btn-close-chat" class="btn-icon-light" aria-label="Cerrar chat">✕</button>
+        </div>
+      </div>
+
+      <div id="chatbot-messages" class="chatbot-messages" aria-live="polite"></div>
+
+      <div class="chatbot-faqs" aria-label="Preguntas frecuentes">
+        <button type="button" class="faq-pill" data-faq="cuota">¿Qué es una cuota?</button>
+        <button type="button" class="faq-pill" data-faq="primera">¿Cómo hago mi primera apuesta?</button>
+        <button type="button" class="faq-pill" data-faq="limite">¿Cómo funciona mi límite?</button>
+      </div>
+
+      <div class="chatbot-footer-tools">
+        <button type="button" class="link-btn-sm js-open-ai-s1">Editar criterios / Desactivar IA</button>
+      </div>
+
+      <form id="chatbot-form" class="chatbot-input-row">
+        <input type="text" id="chatbot-input" placeholder="Escribe tu duda aquí..." aria-label="Escribe una pregunta para el Chat Bot IA" autocomplete="off">
+        <button type="submit" class="btn btn-accent btn-sm">Enviar</button>
+      </form>
+    </div>
+
+    <button type="button" id="btn-toggle-chat" class="fab-chat" aria-expanded="false" aria-controls="chatbot-window">
+      <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+      </svg>
+      <span>Chat Bot IA</span>
+    </button>
+  </div>
+
+  <!-- Flotante Pantalla 3: Botón Circular Grande de MUTE -->
+  <button type="button" id="fab-senior-mute" class="fab-mute js-toggle-mute" aria-label="Silenciar o activar guía de voz IA" aria-pressed="false" hidden>
+    <svg id="fab-mute-icon" class="icon-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+    </svg>
+    <span class="fab-mute-text">VOZ ON</span>
+  </button>
+
+  <!-- =================================================================
+       BARRA DE NAVEGACIÓN INFERIOR MÓVIL (< 768px)
+  ================================================================== -->
+  <nav class="mobile-tab-bar" aria-label="Navegación móvil">
+    <button type="button" class="tab-btn active" data-screen="screen-1" aria-current="page">
+      <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M3 10.5L12 3l9 7.5"></path>
+        <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+      </svg>
+      <span>Inicio</span>
+    </button>
+    <button type="button" class="tab-btn" data-screen="screen-2">
+      <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <line x1="6" y1="20" x2="6" y2="12"></line>
+        <line x1="12" y1="20" x2="12" y2="6"></line>
+        <line x1="18" y1="20" x2="18" y2="9"></line>
+        <line x1="3" y1="20" x2="21" y2="20"></line>
+      </svg>
+      <span>Estadísticas</span>
+    </button>
+    <button type="button" class="tab-btn" data-screen="screen-3">
+      <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"></circle>
+        <circle cx="12" cy="9.5" r="2.8"></circle>
+        <path d="M6.8 18.2a6 6 0 0 1 10.4 0"></path>
+      </svg>
+      <span>Perfil</span>
+    </button>
+  </nav>
+
+  <!-- =================================================================
+       MODALES GLOBALES ACCESIBLES
+  ================================================================== -->
+  <div id="modal-backdrop" class="modal-backdrop" hidden>
+    <div id="modal-dialog" class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title">Título</h2>
+        <button type="button" id="modal-close-btn" class="modal-close-btn" aria-label="Cerrar ventana">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Contenedor de Notificaciones Toast -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
